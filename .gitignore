@@ -1,1 +1,5 @@
 refs/
+target/
+# Data and configuration of the service when it runs from here
+/data/
+.env
