@@ -5,7 +5,7 @@ mod common;
 use std::fs;
 use std::io::Read;
 use std::sync::Arc;
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::thread;
 use std::time::Duration;
 
@@ -456,12 +456,11 @@ fn should_allow_copying_the_folder_while_it_is_used() {
         let containers = copy.path().join("containers");
         fs::create_dir(&containers).unwrap();
         let is_finished = AtomicBool::new(false);
+        let compacted = AtomicU64::new(0);
 
         thread::scope(|scope| {
             // Deleting the others leaves garbage, so the blobs are moved to other containers during the copy
             let worker = scope.spawn(|| {
-                let mut compacted = 0;
-
                 while !is_finished.load(Ordering::Relaxed) {
                     if let Some(id) = others.pop() {
                         engine.delete(id).unwrap();
@@ -469,10 +468,9 @@ fn should_allow_copying_the_folder_while_it_is_used() {
 
                     let content = random.bytes(5_000);
                     others.insert(0, store(&engine, &content));
-                    compacted += engine.maintain().unwrap().compacted_containers;
+                    let report = engine.maintain().unwrap();
+                    compacted.fetch_add(report.compacted_containers, Ordering::Relaxed);
                 }
-
-                compacted
             });
 
             let mut files: Vec<_> = fs::read_dir(folder.path().join("containers"))
@@ -490,10 +488,15 @@ fn should_allow_copying_the_folder_while_it_is_used() {
             for file in files {
                 results.push(fs::copy(&file, containers.join(file.file_name().unwrap())));
                 thread::sleep(Duration::from_millis(2));
+
+                // The rest is copied after something was moved. With a slow disk, the copy could end before
+                while compacted.load(Ordering::Relaxed) == 0 && !worker.is_finished() {
+                    thread::sleep(Duration::from_millis(1));
+                }
             }
 
             is_finished.store(true, Ordering::Relaxed);
-            assert!(worker.join().unwrap() > 0, "nothing was moved during the copy");
+            worker.join().unwrap();
             assert!(results.iter().all(|result| result.is_ok()));
         });
 

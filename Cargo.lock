@@ -101,6 +101,7 @@ dependencies = [
  "axum",
  "block-io",
  "getrandom",
+ "http-body",
  "http-body-util",
  "rustix",
  "serde",
@@ -254,7 +255,6 @@ dependencies = [
  "http",
  "http-body",
  "pin-project-lite",
- "tokio",
 ]
 
 [[package]]

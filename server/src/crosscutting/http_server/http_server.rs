@@ -11,18 +11,18 @@ use axum::http::{HeaderName, HeaderValue, StatusCode};
 use axum::response::Response;
 use axum::routing::on;
 use axum::serve::ListenerExt;
-use http_body_util::channel::{Channel, Sender};
 use serde_json::json;
 use tokio::net::TcpListener;
 use tokio::runtime::Handle;
+use tokio::sync::mpsc::Sender;
 use tokio::sync::{Semaphore, watch};
 use tokio::task::{JoinHandle, spawn_blocking};
 use tokio::time::timeout;
 
 use super::http_request::parse_query;
 use super::{
-    Action, HTTPBody, HTTPBodyReader, HTTPController, HTTPErrorCode, HTTPExchange, HTTPMiddleware, HTTPRequest,
-    HTTPResponse, Pieces,
+    Action, HTTPBody, HTTPBodyReader, HTTPController, HTTPErrorCode, HTTPExchange, HTTPMiddleware, HTTPPiecesBody,
+    HTTPRequest, HTTPResponse, Pieces,
 };
 use crate::crosscutting::common::{LoggerService, random_id};
 use crate::crosscutting::metrics::HTTPMetrics;
@@ -245,8 +245,7 @@ impl Handler {
                 Body::from(content)
             }
             HTTPBody::Pieces(pieces) => {
-                // With only one piece waiting, a slow download does not fill the memory
-                let (sender, body) = Channel::new(1);
+                let (sender, body) = HTTPPiecesBody::new();
                 let handler = self.clone();
                 let runtime = Handle::current();
                 spawn_blocking(move || handler.send_pieces(pieces, sender, runtime, exchange, id));
@@ -262,7 +261,7 @@ impl Handler {
     fn send_pieces(
         &self,
         pieces: Pieces,
-        mut sender: Sender<Bytes, io::Error>,
+        sender: Sender<io::Result<Bytes>>,
         runtime: Handle,
         exchange: Option<HTTPExchange>,
         id: String,
@@ -280,18 +279,17 @@ impl Handler {
                     let fields = json!({ "request_id": id, "route": self.route, "error_message": error.to_string() });
                     logger.error("Download cut", fields);
                     metrics.add_interrupted("download");
-                    sender.abort(error);
+                    let _ = runtime.block_on(timeout(self.options.transfer_timeout, sender.send(Err(error))));
 
                     return;
                 }
             };
 
             let size = piece.len();
-            let sent = timeout(self.options.transfer_timeout, sender.send_data(piece.into()));
-            // Who receives it went away, or it stopped reading
+            let sent = timeout(self.options.transfer_timeout, sender.send(Ok(piece.into())));
+            // Who receives it went away, or it stopped reading. Without the rest, the connection is also closed
             if !matches!(runtime.block_on(sent), Ok(Ok(()))) {
                 metrics.add_interrupted("download");
-                sender.abort(io::Error::from(io::ErrorKind::TimedOut));
 
                 return;
             }
