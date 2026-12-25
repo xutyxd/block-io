@@ -225,14 +225,19 @@ impl Catalog {
         header: &RecordHeader,
     ) -> Result<bool, EngineError> {
         let entry = self.index.chunk(ChunkHash(header.key))?.unwrap_or_default();
-        let is_other = |other: Location| other != location && !self.is_retired(other.container);
+        let is_other = |other: &Location| *other != location && !self.is_retired(other.container);
 
-        if !entry.location.is_some_and(is_other) {
+        let Some(other) = entry.location.filter(is_other) else {
             return Ok(true);
-        }
-        // What replaces a chunk is always complete. So the difference is the old one, and its base could be deleted
+        };
+        // What replaces a chunk is always complete. So the difference is the old one, and its base could be deleted.
+        // Unless the complete one is damaged: a power cut left it like that, and the difference was uploaded later
         if header.base.is_some() && entry.base.is_none() {
-            return Ok(false);
+            let other = self.store.get(other.container)?.read(other.offset, entry.stored_size)?;
+
+            if other.is_some() {
+                return Ok(false);
+            }
         }
         // Do not replace the good one with the damaged one
         Ok(container.read(location.offset, header.stored_size)?.is_some())

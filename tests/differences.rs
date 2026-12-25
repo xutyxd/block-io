@@ -318,3 +318,48 @@ fn should_notice_a_damaged_base_and_repair_it() {
     disks.lose_index();
     check(&disks.open(), &all);
 }
+
+#[test]
+fn should_prefer_a_difference_to_a_damaged_copy() {
+    let mut disks = Disks::new();
+    let mut random = Random(1);
+    let base = random.bytes(8_000);
+    let changed: Vec<u8> = base.chunks(1500).flat_map(|part| random.change(part)).collect();
+    let engine = disks.open();
+    let first = store(&engine, &base);
+    // This upload is going to be cut
+    let options = UploadOptions {
+        max_chain: 0,
+        ..UploadOptions::default()
+    };
+    let mut writer = engine.create(options).unwrap();
+    writer.write(&changed).unwrap();
+    let cut = writer.commit(b"this was cut".to_vec()).unwrap().id;
+    let other = store(&engine, b"something after it");
+    drop(engine);
+    // The power went before confirming it: its chunks and its manifest arrived to the disk only in part
+    let is_new = |part: &&[u8]| !base.windows(part.len()).any(|bytes| bytes == *part);
+    let mut damaged: Vec<&[u8]> = changed.chunks(32).filter(is_new).collect();
+    damaged.push(b"this was cut");
+
+    disks.containers.damage("0000000001.bio", |file| {
+        for part in damaged {
+            let position = file.windows(part.len()).position(|bytes| bytes == part).unwrap();
+            file[position] ^= 1;
+        }
+    });
+    disks.lose_index();
+    // Now it is uploaded well, as the difference with the first one
+    let engine = disks.open();
+    assert!(matches!(engine.info(cut), Err(EngineError::BlobNotFound(_))));
+    let second = upload(&engine, &changed, 1);
+    assert!(engine.verify().unwrap().differences > 0);
+    // Fill the container: the content of the full ones is not checked again when they are read
+    let last = random.bytes(SIZE);
+    let last = (store(&engine, &last), last);
+    engine.close().unwrap();
+    disks.lose_index();
+
+    let other = (other, b"something after it".to_vec());
+    check(&disks.open(), &[(first, base), (second, changed), other, last]);
+}
