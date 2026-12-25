@@ -1,0 +1,80 @@
+# Block IO is developed in Forgejo (git.xuty.dev/xuty-lab/block-io) and mirrored to GitHub.
+#
+# Here: tests, the version (tag and release notes, semantic-release) and the image of the cluster,
+# registry.xuty.dev/block-io. The tag reaches GitHub through the mirror, and there .github/workflows/main.yml
+# publishes that version to Docker Hub.
+#
+# Rust is not installed here: the Dockerfile compiles and tests, in the BuildKit of the cluster, which keeps the
+# libraries compiled between runs.
+#
+# Run by hand (workflow_dispatch) it builds the image of the last version again, e.g. for an empty registry
+# after a clean install.
+name: Build and Release
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    if: github.event_name != 'workflow_dispatch'
+    runs-on: docker
+    steps:
+      - uses: actions/checkout@v7
+      - uses: https://git.xuty.dev/xuty-lab/xuty-dev/actions/buildkit@main
+        with:
+          username: ${{ secrets.REGISTRY_USERNAME }}
+          password: ${{ secrets.REGISTRY_PASSWORD }}
+      # Format, lints, tests, and that the image starts
+      - run: buildx build --progress plain --target test .
+
+  release:
+    if: github.event_name == 'push'
+    needs: test
+    runs-on: docker
+    container:
+      image: node:26.15.1-trixie # semantic-release 26 needs Node >= 26.13
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # semantic-release reads the tags and the commits since the last one
+      - uses: https://git.xuty.dev/xuty-lab/xuty-dev/actions/buildkit@main
+        with:
+          username: ${{ secrets.REGISTRY_USERNAME }}
+          password: ${{ secrets.REGISTRY_PASSWORD }}
+      # The public URL, not GITHUB_SERVER_URL (the internal address of Forgejo): it ends in the release notes
+      - name: Release
+        run: >-
+          npx --yes -p semantic-release@26 -p @semantic-release/exec@8
+          semantic-release --repository-url "https://git.xuty.dev/$GITHUB_REPOSITORY.git"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          DOCKER_REPOSITORY: registry.xuty.dev
+          BUILDX: buildx
+
+  rebuild:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: docker
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: https://git.xuty.dev/xuty-lab/xuty-dev/actions/buildkit@main
+        with:
+          username: ${{ secrets.REGISTRY_USERNAME }}
+          password: ${{ secrets.REGISTRY_PASSWORD }}
+      - name: Build the last version again
+        run: |
+          tag="$(git describe --tags --abbrev=0 --match 'v*')"
+          git checkout --quiet "$tag"
+          node scripts/docker-build.mjs "${tag#v}"
+        env:
+          DOCKER_REPOSITORY: registry.xuty.dev
+          BUILDX: buildx

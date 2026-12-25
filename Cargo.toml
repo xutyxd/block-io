@@ -1,0 +1,50 @@
+[package]
+name = "block-io"
+version = "0.1.0"
+edition = "2024"
+description = "Storage engine of Block IO: chunks, deduplicates and compresses blobs, and survives power cuts"
+license = "MIT"
+publish = false
+
+# The engine is this package. The service that uses it is another one, so the engine knows nothing about HTTP
+[workspace]
+members = ["server"]
+
+[dependencies]
+blake3 = "1.8.9"
+crc32fast = "1.5.6"
+fastcdc = "5.0.0"
+getrandom = "0.4.4"
+memchr = "2.8.4"
+redb = "5.0.1"
+rustix = { version = "1.1.7", features = ["fs"] }
+zstd = "0.14.6"
+
+[profile.release]
+debug = 1
+
+# What goes in the image: without debug information, and optimized as a whole. It takes longer to compile
+[profile.image]
+inherits = "release"
+debug = false
+strip = true
+codegen-units = 1
+
+# Tests hash and compress a lot: optimized dependencies make them usable
+[profile.dev.package."*"]
+opt-level = 3
+
+[dev-dependencies]
+tempfile = "3.27.0"
+
+[profile.dev]
+opt-level = 1
+
+[lints]
+workspace = true
+
+[workspace.lints.clippy]
+# A folder and its main file have the same name, like in TypeScript
+module_inception = "allow"
+# Two small conditions are easier to read than a long one
+collapsible_if = "allow"

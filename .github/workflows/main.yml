@@ -1,0 +1,71 @@
+# GitHub is a mirror of git.xuty.dev/xuty-lab/block-io. Versions are created there (.forgejo/workflows/main.yml);
+# when their tag arrives, this workflow publishes them to Docker Hub. Branches and pull requests only test.
+name: Build and Release
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+    tags:
+      - 'v*'
+  pull_request:
+    branches:
+      - main
+      - develop
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # to be able to publish a GitHub release
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      # Format, lints, tests, and that the image starts (Dockerfile)
+      - name: Test
+        run: docker buildx build --progress plain --target test .
+
+      # v1.2.0 -> latest, v1.2.0-next.1 -> next
+      - name: Version
+        if: github.ref_type == 'tag'
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          case "$version" in *-*) echo "CHANNEL=next" ;; *) echo "CHANNEL=latest" ;; esac >> "$GITHUB_ENV"
+
+      - name: Login to Docker Hub
+        if: github.ref_type == 'tag'
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      # For amd64 and arm64, without QEMU: Rust compiles for both
+      - name: Publish the image
+        if: github.ref_type == 'tag'
+        run: node scripts/docker-build.mjs "$VERSION" "$CHANNEL"
+
+      # Same notes as the release of Forgejo, where the version was created
+      - name: GitHub release
+        if: github.ref_type == 'tag'
+        shell: bash
+        run: |
+          notes=(--generate-notes)
+          if curl -fsS --retry 3 "https://git.xuty.dev/api/v1/repos/xuty-lab/block-io/releases/tags/$GITHUB_REF_NAME" | jq -er .body > notes.md; then
+            notes=(--notes-file notes.md)
+          fi
+          prerelease=()
+          if [ "$CHANNEL" = next ]; then prerelease=(--prerelease); fi
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" "${notes[@]}" "${prerelease[@]}"
+        env:
+          GH_TOKEN: ${{ github.token }}

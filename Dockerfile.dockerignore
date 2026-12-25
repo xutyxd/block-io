@@ -1,0 +1,13 @@
+# Only what is needed to build and to test. Anything new has to be added here
+*
+!LICENSE
+!Cargo.toml
+!Cargo.lock
+!rustfmt.toml
+!scripts/licenses.sh
+!src
+!tests
+!examples
+!server/Cargo.toml
+!server/src
+!server/tests

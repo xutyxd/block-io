@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 384" width="1000" height="384" role="img" aria-label="How much space it takes" font-family="-apple-system,'Segoe UI',Roboto,'Noto Sans',Helvetica,Arial,sans-serif">
+  <title>How much space it takes</title>
+  <desc>12 monthly copies of a project, in .tar: 7%. 3 own projects, one copy per commit: 3%. Music, 1 GiB (already compressed): 94%. WhatsApp photos (already compressed): 96%</desc>
+  <rect x="0" y="0" width="1000" height="384" rx="16" fill="#0e2745"/>
+  <text x="36" y="50" font-size="25" fill="#eef8fd" font-weight="700" text-anchor="start">How much space it takes</text>
+  <text x="36" y="82" font-size="18" fill="#b3cee0" font-weight="400" text-anchor="start">Space on disk after storing it, if the original is 100%</text>
+  <text x="280" y="126" font-size="18" fill="#eef8fd" font-weight="600" text-anchor="end">12 monthly copies</text>
+  <text x="280" y="147" font-size="16" fill="#b3cee0" font-weight="400" text-anchor="end">of a project, in .tar</text>
+  <rect x="300" y="118" width="580" height="24" rx="4" fill="#16375d"/>
+  <path d="M300 118H336.1a4 4 0 0 1 4 4v16a4 4 0 0 1 -4 4H300Z" fill="#ec7628"/>
+  <text x="352.1" y="137" font-size="20" fill="#eef8fd" font-weight="700" text-anchor="start">7%</text>
+  <text x="280" y="192" font-size="18" fill="#eef8fd" font-weight="600" text-anchor="end">3 own projects,</text>
+  <text x="280" y="213" font-size="16" fill="#b3cee0" font-weight="400" text-anchor="end">one copy per commit</text>
+  <rect x="300" y="184" width="580" height="24" rx="4" fill="#16375d"/>
+  <path d="M300 184H311.8a4 4 0 0 1 4 4v16a4 4 0 0 1 -4 4H300Z" fill="#ec7628"/>
+  <text x="327.8" y="203" font-size="20" fill="#eef8fd" font-weight="700" text-anchor="start">3%</text>
+  <text x="280" y="258" font-size="18" fill="#eef8fd" font-weight="600" text-anchor="end">Music, 1 GiB</text>
+  <text x="280" y="279" font-size="16" fill="#b3cee0" font-weight="400" text-anchor="end">(already compressed)</text>
+  <rect x="300" y="250" width="580" height="24" rx="4" fill="#16375d"/>
+  <path d="M300 250H844.0a4 4 0 0 1 4 4v16a4 4 0 0 1 -4 4H300Z" fill="#ec7628"/>
+  <text x="894" y="269" font-size="20" fill="#eef8fd" font-weight="700" text-anchor="start">94%</text>
+  <text x="280" y="324" font-size="18" fill="#eef8fd" font-weight="600" text-anchor="end">WhatsApp photos</text>
+  <text x="280" y="345" font-size="16" fill="#b3cee0" font-weight="400" text-anchor="end">(already compressed)</text>
+  <rect x="300" y="316" width="580" height="24" rx="4" fill="#16375d"/>
+  <path d="M300 316H854.7a4 4 0 0 1 4 4v16a4 4 0 0 1 -4 4H300Z" fill="#ec7628"/>
+  <text x="894" y="335" font-size="20" fill="#eef8fd" font-weight="700" text-anchor="start">96%</text>
+  <path d="M300 108V356" stroke="#2b5380" stroke-width="1"/>
+</svg>

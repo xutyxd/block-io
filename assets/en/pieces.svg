@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 396" width="1000" height="396" role="img" aria-label="The pieces of Block IO" font-family="-apple-system,'Segoe UI',Roboto,'Noto Sans',Helvetica,Arial,sans-serif">
+  <title>The pieces of Block IO</title>
+  <desc>Your apps → S3 API → Engine → Your disk</desc>
+  <rect x="0" y="0" width="1000" height="396" rx="16" fill="#0e2745"/>
+  <text x="36" y="50" font-size="25" fill="#eef8fd" font-weight="700" text-anchor="start">The pieces of Block IO</text>
+  <rect x="36" y="158" width="236" height="92" rx="12" fill="#16375d"/>
+  <text x="58" y="200" font-size="22" fill="#eef8fd" font-weight="700" text-anchor="start">Your apps</text>
+  <text x="58" y="228" font-size="17" fill="#b3cee0" font-weight="400" text-anchor="start">rclone, AWS SDKs...</text>
+  <rect x="352" y="94" width="290" height="92" rx="12" fill="#16375d" stroke="#2b5380" stroke-width="2" stroke-dasharray="7 6"/>
+  <text x="374" y="136" font-size="22" fill="#eef8fd" font-weight="700" text-anchor="start">S3 API</text>
+  <text x="374" y="164" font-size="17" fill="#b3cee0" font-weight="400" text-anchor="start">TypeScript</text>
+  <rect x="558" y="108" width="70" height="26" rx="13" fill="#2b5380"/>
+  <text x="593.0" y="127" font-size="15" fill="#eef8fd" font-weight="700" text-anchor="middle">Later</text>
+  <rect x="720" y="94" width="244" height="92" rx="12" fill="#16375d" stroke="#2b5380" stroke-width="2" stroke-dasharray="7 6"/>
+  <text x="742" y="136" font-size="22" fill="#eef8fd" font-weight="700" text-anchor="start">PostgreSQL</text>
+  <text x="742" y="164" font-size="17" fill="#b3cee0" font-weight="400" text-anchor="start">bucket + name → id</text>
+  <rect x="352" y="250" width="290" height="92" rx="12" fill="#16375d" stroke="#ec7628" stroke-width="3"/>
+  <text x="374" y="292" font-size="22" fill="#eef8fd" font-weight="700" text-anchor="start">Engine</text>
+  <text x="374" y="320" font-size="17" fill="#b3cee0" font-weight="400" text-anchor="start">Rust, this repository</text>
+  <rect x="568" y="264" width="60" height="26" rx="13" fill="#35c28b"/>
+  <text x="598.0" y="283" font-size="15" fill="#0e2745" font-weight="700" text-anchor="middle">Done</text>
+  <rect x="720" y="250" width="244" height="92" rx="12" fill="#16375d"/>
+  <text x="742" y="292" font-size="22" fill="#eef8fd" font-weight="700" text-anchor="start">Your disk</text>
+  <text x="742" y="320" font-size="17" fill="#b3cee0" font-weight="400" text-anchor="start">containers + index</text>
+  <path d="M274 188L340.9 153.7" stroke="#b3cee0" stroke-width="2.5" fill="none"/><path d="M348 150L335.0 148.8L341.4 161.3Z" fill="#b3cee0"/>
+  <text x="300" y="154" font-size="17" fill="#b3cee0" font-weight="600" text-anchor="end">S3</text>
+  <path d="M645 140L708.0 140.0" stroke="#b3cee0" stroke-width="2.5" fill="none"/><path d="M716 140L705.0 133.0L705.0 147.0Z" fill="#b3cee0"/>
+  <path d="M497 189L497.0 238.0" stroke="#b3cee0" stroke-width="2.5" fill="none"/><path d="M497 246L504.0 235.0L490.0 235.0Z" fill="#b3cee0"/>
+  <path d="M645 296L708.0 296.0" stroke="#b3cee0" stroke-width="2.5" fill="none"/><path d="M716 296L705.0 289.0L705.0 303.0Z" fill="#b3cee0"/>
+  <text x="516" y="224" font-size="17" fill="#b3cee0" font-weight="600" text-anchor="start">HTTP</text>
+  <text x="497" y="372" font-size="17" fill="#b3cee0" font-weight="400" text-anchor="middle">It knows chunks, not names</text>
+  <text x="497" y="80" font-size="17" fill="#b3cee0" font-weight="400" text-anchor="middle">It knows names, not chunks</text>
+</svg>

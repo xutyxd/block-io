@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 412" width="1000" height="412" role="img" aria-label="Cómo vuelve el espacio de lo que borras" font-family="-apple-system,'Segoe UI',Roboto,'Noto Sans',Helvetica,Arial,sans-serif">
+  <title>Cómo vuelve el espacio de lo que borras</title>
+  <desc>Borrar deja huecos, la limpieza copia lo que se usa a un contenedor nuevo y el viejo se borra a las 24 horas.</desc>
+  <rect x="0" y="0" width="1000" height="412" rx="16" fill="#0e2745"/>
+  <text x="36" y="50" font-size="25" fill="#eef8fd" font-weight="700" text-anchor="start">Cómo vuelve el espacio de lo que borras</text>
+  <circle cx="52" cy="108" r="16" fill="#16375d"/>
+  <text x="52" y="115" font-size="19" fill="#eef8fd" font-weight="700" text-anchor="middle">1</text>
+  <text x="84" y="104" font-size="19" fill="#eef8fd" font-weight="700" text-anchor="start">Borras ficheros</text>
+  <text x="84" y="128.0" font-size="17" fill="#b3cee0" font-weight="400" text-anchor="start">Sus trozos quedan sin uso, pero siguen</text>
+  <text x="84" y="151.5" font-size="17" fill="#b3cee0" font-weight="400" text-anchor="start">ocupando sitio.</text>
+  <rect x="470" y="86" width="86" height="50" rx="6" fill="#3398c8"/>
+  <rect x="560" y="86" width="64" height="50" rx="6" fill="none" stroke="#5b7088" stroke-width="2" stroke-dasharray="5 5"/>
+  <rect x="628" y="86" width="112" height="50" rx="6" fill="none" stroke="#5b7088" stroke-width="2" stroke-dasharray="5 5"/>
+  <rect x="744" y="86" width="54" height="50" rx="6" fill="#3398c8"/>
+  <rect x="802" y="86" width="92" height="50" rx="6" fill="none" stroke="#5b7088" stroke-width="2" stroke-dasharray="5 5"/>
+  <rect x="898" y="86" width="60" height="50" rx="6" fill="#3398c8"/>
+  <circle cx="52" cy="204" r="16" fill="#16375d"/>
+  <text x="52" y="211" font-size="19" fill="#eef8fd" font-weight="700" text-anchor="middle">2</text>
+  <text x="84" y="200" font-size="19" fill="#eef8fd" font-weight="700" text-anchor="start">maintain() copia lo que se usa</text>
+  <text x="84" y="224.0" font-size="17" fill="#b3cee0" font-weight="400" text-anchor="start">A un contenedor nuevo, si un 30 % o más</text>
+  <text x="84" y="247.5" font-size="17" fill="#b3cee0" font-weight="400" text-anchor="start">del viejo ya no sirve.</text>
+  <rect x="470" y="182" width="86" height="50" rx="6" fill="#ec7628"/>
+  <rect x="560" y="182" width="54" height="50" rx="6" fill="#ec7628"/>
+  <rect x="618" y="182" width="60" height="50" rx="6" fill="#ec7628"/>
+  <circle cx="52" cy="300" r="16" fill="#16375d"/>
+  <text x="52" y="307" font-size="19" fill="#eef8fd" font-weight="700" text-anchor="middle">3</text>
+  <text x="84" y="296" font-size="19" fill="#eef8fd" font-weight="700" text-anchor="start">El viejo espera 24 horas y se borra</text>
+  <text x="84" y="320.0" font-size="17" fill="#b3cee0" font-weight="400" text-anchor="start">Así una copia de seguridad a medias no</text>
+  <text x="84" y="343.5" font-size="17" fill="#b3cee0" font-weight="400" text-anchor="start">se queda sin nada.</text>
+  <rect x="470" y="278" width="86" height="50" rx="6" fill="none" stroke="#5b7088" stroke-width="2" stroke-dasharray="5 5"/>
+  <rect x="560" y="278" width="64" height="50" rx="6" fill="none" stroke="#5b7088" stroke-width="2" stroke-dasharray="5 5"/>
+  <rect x="628" y="278" width="112" height="50" rx="6" fill="none" stroke="#5b7088" stroke-width="2" stroke-dasharray="5 5"/>
+  <rect x="744" y="278" width="54" height="50" rx="6" fill="none" stroke="#5b7088" stroke-width="2" stroke-dasharray="5 5"/>
+  <rect x="802" y="278" width="92" height="50" rx="6" fill="none" stroke="#5b7088" stroke-width="2" stroke-dasharray="5 5"/>
+  <rect x="898" y="278" width="60" height="50" rx="6" fill="none" stroke="#5b7088" stroke-width="2" stroke-dasharray="5 5"/>
+  <rect x="36" y="370" width="18" height="18" rx="4" fill="#3398c8"/>
+  <text x="62" y="385" font-size="17" fill="#b3cee0" font-weight="400" text-anchor="start">En uso</text>
+  <rect x="160" y="370" width="18" height="18" rx="4" fill="#ec7628"/>
+  <text x="186" y="385" font-size="17" fill="#b3cee0" font-weight="400" text-anchor="start">Copiado</text>
+  <rect x="300" y="370" width="18" height="18" rx="4" fill="none" stroke="#5b7088" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="326" y="385" font-size="17" fill="#b3cee0" font-weight="400" text-anchor="start">Ya no hace falta</text>
+</svg>

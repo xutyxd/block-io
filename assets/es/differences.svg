@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 394" width="1000" height="394" role="img" aria-label="Una versión parecida se guarda como una diferencia" font-family="-apple-system,'Segoe UI',Roboto,'Noto Sans',Helvetica,Arial,sans-serif">
+  <title>Una versión parecida se guarda como una diferencia</title>
+  <desc>Con cadena de 1, cada diferencia apunta a un trozo completo. Con cadena de 3, cada una apunta a la anterior.</desc>
+  <rect x="0" y="0" width="1000" height="394" rx="16" fill="#0e2745"/>
+  <text x="36" y="50" font-size="25" fill="#eef8fd" font-weight="700" text-anchor="start">Una versión parecida se guarda como una diferencia</text>
+  <text x="36" y="136" font-size="20" fill="#eef8fd" font-weight="700" text-anchor="start">Con max_chain 1 (lo normal)</text>
+  <text x="36" y="164.0" font-size="17" fill="#b3cee0" font-weight="400" text-anchor="start">Cada versión solo necesita el</text>
+  <text x="36" y="187.5" font-size="17" fill="#b3cee0" font-weight="400" text-anchor="start">trozo completo.</text>
+  <rect x="330" y="116" width="210" height="52" rx="6" fill="#3398c8"/>
+  <text x="435" y="149" font-size="18" fill="#0e2745" font-weight="700" text-anchor="middle">Trozo completo</text>
+  <rect x="640" y="116" width="22" height="52" rx="5" fill="#ec7628"/>
+  <text x="651" y="192" font-size="17" fill="#b3cee0" font-weight="400" text-anchor="middle">v2</text>
+  <path d="M651 111V106Q651 98 643 98H508Q500 98 500 106V104" stroke="#b3cee0" stroke-width="2" fill="none"/><path d="M500 114l-7 -11h14Z" fill="#b3cee0"/>
+  <rect x="752" y="116" width="22" height="52" rx="5" fill="#ec7628"/>
+  <text x="763" y="192" font-size="17" fill="#b3cee0" font-weight="400" text-anchor="middle">v3</text>
+  <path d="M763 111V96Q763 88 755 88H452Q444 88 444 96V104" stroke="#b3cee0" stroke-width="2" fill="none"/><path d="M444 114l-7 -11h14Z" fill="#b3cee0"/>
+  <rect x="864" y="116" width="22" height="52" rx="5" fill="#ec7628"/>
+  <text x="875" y="192" font-size="17" fill="#b3cee0" font-weight="400" text-anchor="middle">v4</text>
+  <path d="M875 111V86Q875 78 867 78H396Q388 78 388 86V104" stroke="#b3cee0" stroke-width="2" fill="none"/><path d="M388 114l-7 -11h14Z" fill="#b3cee0"/>
+  <path d="M36 222H964" stroke="#2b5380" stroke-width="1"/>
+  <text x="36" y="272" font-size="20" fill="#eef8fd" font-weight="700" text-anchor="start">Con max_chain 3</text>
+  <text x="36" y="300.0" font-size="17" fill="#b3cee0" font-weight="400" text-anchor="start">Para leer v4 hacen falta</text>
+  <text x="36" y="323.5" font-size="17" fill="#b3cee0" font-weight="400" text-anchor="start">todos los anteriores.</text>
+  <rect x="330" y="252" width="210" height="52" rx="6" fill="#3398c8"/>
+  <text x="435" y="285" font-size="18" fill="#0e2745" font-weight="700" text-anchor="middle">Trozo completo</text>
+  <rect x="640" y="252" width="22" height="52" rx="5" fill="#ec7628"/>
+  <text x="650" y="328" font-size="17" fill="#b3cee0" font-weight="400" text-anchor="middle">v2</text>
+  <path d="M634 278L552.0 278.0" stroke="#b3cee0" stroke-width="2.5" fill="none"/><path d="M544 278L555.0 285.0L555.0 271.0Z" fill="#b3cee0"/>
+  <rect x="752" y="252" width="18" height="52" rx="5" fill="#ec7628"/>
+  <text x="762" y="328" font-size="17" fill="#b3cee0" font-weight="400" text-anchor="middle">v3</text>
+  <path d="M746 278L676.0 278.0" stroke="#b3cee0" stroke-width="2.5" fill="none"/><path d="M668 278L679.0 285.0L679.0 271.0Z" fill="#b3cee0"/>
+  <rect x="864" y="252" width="16" height="52" rx="5" fill="#ec7628"/>
+  <text x="874" y="328" font-size="17" fill="#b3cee0" font-weight="400" text-anchor="middle">v4</text>
+  <path d="M858 278L788.0 278.0" stroke="#b3cee0" stroke-width="2.5" fill="none"/><path d="M780 278L791.0 285.0L791.0 271.0Z" fill="#b3cee0"/>
+  <rect x="36" y="352" width="18" height="18" rx="4" fill="#3398c8"/>
+  <text x="62" y="367" font-size="17" fill="#b3cee0" font-weight="400" text-anchor="start">Completo: se lee solo</text>
+  <rect x="330" y="352" width="18" height="18" rx="4" fill="#ec7628"/>
+  <text x="356" y="367" font-size="17" fill="#b3cee0" font-weight="400" text-anchor="start">Diferencia: necesita el trozo que señala su flecha</text>
+</svg>

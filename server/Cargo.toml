@@ -1,0 +1,23 @@
+[package]
+name = "block-io-server"
+version = "0.1.0"
+edition = "2024"
+description = "The engine of Block IO as an HTTP service"
+license = "MIT"
+publish = false
+
+[dependencies]
+axum = { version = "0.8.9", default-features = false, features = ["http1", "tokio"] }
+block-io = { path = ".." }
+getrandom = "0.4.4"
+http-body-util = { version = "0.1.5", features = ["channel"] }
+rustix = { version = "1.1.7", features = ["fs"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+tokio = { version = "1.55.0", features = ["net", "rt-multi-thread", "signal", "sync", "time"] }
+
+[dev-dependencies]
+tempfile = "3.27.0"
+
+[lints]
+workspace = true
